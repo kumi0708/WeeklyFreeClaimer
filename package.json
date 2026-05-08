@@ -1,0 +1,20 @@
+{
+  "name": "weekly-free-claimer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "list": "node free-game-claimer.mjs",
+    "open": "node free-game-claimer.mjs --open",
+    "claim": "node free-game-claimer.mjs --claim",
+    "claim:user-chrome": "node free-game-claimer.mjs --claim-user-chrome",
+    "start:chrome": "node free-game-claimer.mjs --start-remote-chrome",
+    "close:chrome": "node free-game-claimer.mjs --close-remote-chrome",
+    "claim:chrome": "node free-game-claimer.mjs --claim-cdp",
+    "check": "node --check free-game-claimer.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.44.0"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+browser-profile/
+chrome-remote-profile/
+tmp-chrome-check/
+*.zip
+*.log
+.DS_Store
+Thumbs.db
