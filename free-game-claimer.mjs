@@ -576,6 +576,7 @@ async function finishFreeOrder(page, offer) {
       if (await button.isEnabled({ timeout: 10_000 })) {
         await button.click();
         console.log(`無料注文を送信しました: ${offer.title}`);
+        await closeSuccessDialog(page);
         return;
       }
     } catch {
@@ -584,6 +585,37 @@ async function finishFreeOrder(page, offer) {
   }
 
   console.log(`${offer.title}: 最終注文ボタンが見つかりませんでした。ブラウザで手動確認してください。`);
+}
+
+async function closeSuccessDialog(page) {
+  try {
+    await page.waitForLoadState("networkidle", { timeout: 10_000 });
+  } catch {
+    // The success modal can appear while background requests are still active.
+  }
+
+  const successMarkers = ["完全にあなたのものです", "ご注文いただきありがとうございます", "It's Yours", "Thank you"];
+  const bodyText = await page.locator("body").innerText({ timeout: 15_000 }).catch(() => "");
+  if (!successMarkers.some((marker) => bodyText.includes(marker))) return;
+
+  const buttonNames = ["閲覧を続ける", "Continue Browsing", "閉じる", "Close"];
+  for (const name of buttonNames) {
+    const button = page.getByRole("button", { name }).first();
+    try {
+      if (await button.isVisible({ timeout: 2_000 })) {
+        await button.click();
+        return;
+      }
+    } catch {
+      continue;
+    }
+  }
+
+  try {
+    await page.keyboard.press("Escape");
+  } catch {
+    // Leaving the dialog open is not fatal; the next product navigation can still continue.
+  }
 }
 
 export function hasFreeTotal(text) {
